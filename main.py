@@ -31,17 +31,34 @@ class Platforms(GameSprite):
         if keys[K_k] and self.rect.y < 395:
             self.rect.y += self.speed
 
-class Ball(GameSprite):
-    pass
+# class Ball(GameSprite):
+#     def update(self, speed_x, speed_y):
+#         self.rect.x += speed_x
+#         self.rect.y += speed_y
+#         if self.rect.y > 450 or self.rect.y < 0:
+#             speed_y *= -1
+#         if sprite.collide_rect(self, platformL) or sprite.collide_rect(self, platformR):
+#             speed_x *= -1.1
 
 platformL = Platforms('platformL.png', 10, 200, 30, 100, 5)
 platformR = Platforms('platformR.png', 660, 200, 30, 100, 5)
-
+ball = GameSprite('ball.png', 325, 225, 50, 50, 5)
+speed_x = 3
+speed_y = 3
 while game:
     for e in event.get():
         if e.type == QUIT:
             game = False
+    
     main_win.fill((2, 229, 161))
+    ball.rect.x += speed_x
+    ball.rect.y += speed_y
+    if ball.rect.y > 450 or ball.rect.y < 0:
+        speed_y *= -1
+    if sprite.collide_rect(ball, platformL) or sprite.collide_rect(ball, platformR):
+        speed_x *= -1.08
+
+    ball.reset()
     platformL.updateL()
     platformL.reset()
     platformR.updateR()
