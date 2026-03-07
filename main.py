@@ -43,25 +43,34 @@ class Platforms(GameSprite):
 platformL = Platforms('platformL.png', 10, 200, 30, 100, 5)
 platformR = Platforms('platformR.png', 660, 200, 30, 100, 5)
 ball = GameSprite('ball.png', 325, 225, 50, 50, 5)
+font.init()
+win1 = font.SysFont('Arial', 60).render('Left player wins', True, (0, 255, 0))
+win2 = font.SysFont('Arial', 60).render('Right player wins', True, (0, 255, 0))
 speed_x = 3
 speed_y = 3
+finish = False
 while game:
     for e in event.get():
         if e.type == QUIT:
             game = False
-    
-    main_win.fill((2, 229, 161))
-    ball.rect.x += speed_x
-    ball.rect.y += speed_y
-    if ball.rect.y > 450 or ball.rect.y < 0:
-        speed_y *= -1
-    if sprite.collide_rect(ball, platformL) or sprite.collide_rect(ball, platformR):
-        speed_x *= -1.08
-
-    ball.reset()
-    platformL.updateL()
-    platformL.reset()
-    platformR.updateR()
-    platformR.reset()
+    if finish != True:
+        main_win.fill((2, 229, 161))
+        ball.rect.x += speed_x
+        ball.rect.y += speed_y
+        if ball.rect.y > 450 or ball.rect.y < 0:
+            speed_y *= -1
+        if sprite.collide_rect(ball, platformL) or sprite.collide_rect(ball, platformR):
+            speed_x *= -1.08
+        if ball.rect.x > 650:
+            main_win.blit(win1, (200, 180))
+            finish = True
+        if ball.rect.x < 0:
+            main_win.blit(win2, (200, 280))
+            finish = True
+        ball.reset()
+        platformL.updateL()
+        platformL.reset()
+        platformR.updateR()
+        platformR.reset()
     clock.tick(60)
     display.update()
